@@ -46,6 +46,4 @@ function playerDismissedByAnotherPLayer(deliveriesData) {
     }
 }
 
-console.log(playerDismissedByAnotherPLayer(deliveriesData));
-
 module.exports = playerDismissedByAnotherPLayer;
