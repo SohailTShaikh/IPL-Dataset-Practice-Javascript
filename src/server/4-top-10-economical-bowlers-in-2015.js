@@ -5,19 +5,11 @@ const matchesData = require("../data/dataInJavascriptObject/matches");
 function top10EconomicalBowlerIn2015(deliveriesData, matchesData) {
 
     try {
-        let idOfYear2015 = []
-        for (let match of matchesData) {
-            if (match.season === 2015) {
-                idOfYear2015.push(match.id)
-            }
-        }
 
-        let bowlers = {}
-        let runs = 0;
-        let economy = 0;
-        for (let eachDelivery of deliveriesData) {
+        let idOfYear2015 = matchesData.filter((value) => value.season === 2015).map((value) => value.id);
+
+        let listOfBowlers = deliveriesData.reduce((bowlers, eachDelivery) => {
             if (idOfYear2015.includes(eachDelivery.match_id)) {
-
                 if (!bowlers[eachDelivery.bowler]) {
                     bowlers[eachDelivery.bowler] = { totalrun: 0, over: 0 };
                 }
@@ -26,13 +18,16 @@ function top10EconomicalBowlerIn2015(deliveriesData, matchesData) {
                 }
                 bowlers[eachDelivery.bowler].totalrun += eachDelivery.total_runs;
             }
-        }
-        for (let bowler in bowlers) {
-            bowlers[bowler].economy = ((bowlers[bowler].totalrun / bowlers[bowler].over)).toFixed(2);
-            delete bowlers[bowler].totalrun;
-            delete bowlers[bowler].over;
-        }
-        let bowlersInSortedFormat = Object.entries(bowlers)
+            return bowlers;
+        }, {});
+
+        let calculatingEconomyOfbowlers = Object.entries(listOfBowlers).reduce((bowlersWithEconomy, curr) => {
+            bowlersWithEconomy[curr[0]] = {};
+            bowlersWithEconomy[curr[0]].economy = ((curr[1].totalrun / curr[1].over)).toFixed(2);
+            return bowlersWithEconomy;
+        }, {});
+
+        let bowlersInSortedFormat = Object.entries(calculatingEconomyOfbowlers)
             .sort(([, objA], [, objB]) => objA.economy - objB.economy);
 
         const first10Bowlers = bowlersInSortedFormat.slice(0, 10);
@@ -40,6 +35,7 @@ function top10EconomicalBowlerIn2015(deliveriesData, matchesData) {
         const top1OBowlersWithBestEconomy = Object.fromEntries(first10Bowlers);
 
         return top1OBowlersWithBestEconomy;
+
     } catch (error) {
         console.error("Error while calculating top10EconomicalBowlerIn2015:", error)
     }
