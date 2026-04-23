@@ -6,62 +6,54 @@ const matchesData = require("../data/dataInJavascriptObject/matches");
 function strikeRateOfBatsmanPerSeason(deliveriesData, matchesData) {
 
   try {
-    let matchSeasonMap = {};
-    for (let index = 0; index < matchesData.length; index++) {
-      matchSeasonMap[matchesData[index].id] = matchesData[index].season;
-    }
 
-    let stats = {};
+    let matchSeasonMap = matchesData.reduce((acc, match) => {
+      acc[match.id] = match.season;
+      return acc;
+    }, {});
 
-    for (let index = 0; index < deliveriesData.length; index++) {
-      let eachDelivery = deliveriesData[index];
+    let batsmenTotalRunAndBall = deliveriesData.reduce((batsmanTotalRunAndBall, eachDelivery) => {
       let season = matchSeasonMap[eachDelivery.match_id];
-
       if (!season) {
-        continue;
+        return acc
       }
-
       let batsman = eachDelivery.batsman;
 
-      if (!stats[season]) {
-        stats[season] = {};
+      if (!batsmanTotalRunAndBall[season]) {
+        batsmanTotalRunAndBall[season] = {};
       }
 
-      if (!stats[season][batsman]) {
-        stats[season][batsman] = {
-          runs: 0,
-          balls: 0
-        };
+      if (!batsmanTotalRunAndBall[season][batsman]) {
+        batsmanTotalRunAndBall[season][batsman] = { runs: 0, balls: 0 };
       }
 
       if (eachDelivery.wide_runs === 0) {
-        stats[season][batsman].balls++;
+        batsmanTotalRunAndBall[season][batsman].balls++
       }
 
-      stats[season][batsman].runs += eachDelivery.batsman_runs;
-    }
+      batsmanTotalRunAndBall[season][batsman].runs += eachDelivery.batsman_runs;
 
-    let result = {};
+      return batsmanTotalRunAndBall;
+    }, {});
 
-    for (let season in stats) {
-      result[season] = {};
+    return Object.keys(batsmenTotalRunAndBall).reduce((strikeRateOfBatsmen, season) => {
+      strikeRateOfBatsmen[season] = Object.keys(batsmenTotalRunAndBall[season]).reduce((strikeRateofEachBatsman, batsman) => {
+        let { runs, balls } = batsmenTotalRunAndBall[season][batsman];
 
-      for (let batsman in stats[season]) {
-        let runs = stats[season][batsman].runs;
-        let balls = stats[season][batsman].balls;
+        let strikeRate = balls > 0 ? (runs / balls) * 100 : 0
 
-        let strikeRate = 0;
-        if (balls > 0) {
-          strikeRate = (runs / balls) * 100;
-        }
+        strikeRateofEachBatsman[batsman] = strikeRate.toFixed(2);
+        return strikeRateofEachBatsman;
+      }, {});
 
-        result[season][batsman] = strikeRate.toFixed(2);
-      }
-    }
-    return result;
+      return strikeRateOfBatsmen;
+    }, {});
+
   } catch (error) {
     console.error("Error while calculating strikeRateOfBatsmanPerSeason:", error)
   }
 }
+
+console.log(strikeRateOfBatsmanPerSeason(deliveriesData, matchesData))
 
 module.exports = strikeRateOfBatsmanPerSeason;
