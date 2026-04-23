@@ -54,6 +54,5 @@ function strikeRateOfBatsmanPerSeason(deliveriesData, matchesData) {
   }
 }
 
-console.log(strikeRateOfBatsmanPerSeason(deliveriesData, matchesData))
 
 module.exports = strikeRateOfBatsmanPerSeason;
