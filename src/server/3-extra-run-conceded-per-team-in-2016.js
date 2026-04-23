@@ -4,14 +4,10 @@ const matchesData = require("../data/dataInJavascriptObject/matches");
 
 function extraRunsConceded(deliveriesData, matchesData) {
     try {
-        let idOfYear2016 = [];
-        for (let match of matchesData) {
-            if (match.season === 2016) {
-                idOfYear2016.push(match.id);
-            }
-        }
-        let extraRunsConceded = {};
-        for (let eachDelivery of deliveriesData) {
+
+        let idOfYear2016 = matchesData.filter((match) => match.season === 2016).map((value) => value.id)
+
+        return deliveriesData.reduce((extraRunsConceded, eachDelivery) => {
             if (idOfYear2016.includes(eachDelivery.match_id)) {
                 if (!extraRunsConceded[eachDelivery.bowling_team]) {
                     extraRunsConceded[eachDelivery.bowling_team] = eachDelivery.extra_runs;
@@ -20,11 +16,13 @@ function extraRunsConceded(deliveriesData, matchesData) {
                     extraRunsConceded[eachDelivery.bowling_team] += eachDelivery.extra_runs
                 }
             }
-        }
-        return extraRunsConceded;
+            return extraRunsConceded;
+        }, {})
     } catch (error) {
         console.error("Error while calculating extraRunsConceded:", error)
     }
 }
+
+console.log(extraRunsConceded(deliveriesData, matchesData))
 
 module.exports = extraRunsConceded;
