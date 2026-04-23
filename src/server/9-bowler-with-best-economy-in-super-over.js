@@ -38,6 +38,4 @@ function bowlerWithBestEconomy(deliveriesData) {
     }
 }
 
-console.log(bowlerWithBestEconomy(deliveriesData));
-
 module.exports = bowlerWithBestEconomy;
