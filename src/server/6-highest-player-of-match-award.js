@@ -4,39 +4,40 @@ const matchesData = require("../data/dataInJavascriptObject/matches");
 function highestPlayerOftheMatchEachYear(matchesData) {
 
     try {
-        let listOfPlayerOfTheMatch = {};
 
-        for (let match of matchesData) {
+        let listOfPlayerOfTheMatch = matchesData.reduce((listOfPlayerOfTheMatch, match) => {
             if (!listOfPlayerOfTheMatch[match.season]) {
                 listOfPlayerOfTheMatch[match.season] = {}
             }
             if (listOfPlayerOfTheMatch[match.season][match.player_of_match]) {
                 listOfPlayerOfTheMatch[match.season][match.player_of_match]++;
-            }
-            else {
+            } else {
                 listOfPlayerOfTheMatch[match.season][match.player_of_match] = 1;
             }
-        }
 
-        let listOfHighestPlayerOfTheMatch = {};
+            return listOfPlayerOfTheMatch;
+        }, {});
 
-        for (let year in listOfPlayerOfTheMatch) {
-            let maxCount = 0;
-            let maxPlayer = "";
 
-            for (let player in listOfPlayerOfTheMatch[year]) {
-                if (listOfPlayerOfTheMatch[year][player] > maxCount) {
-                    maxCount = listOfPlayerOfTheMatch[year][player];
-                    maxPlayer = player;
-                }
+        return Object.entries(listOfPlayerOfTheMatch).reduce((highestPlayerOftheMatch, [player, value]) => {
+            let val = Object.entries(value).sort((a, b) => {
+                return b[1] - a[1];
+            });
+
+            if (!highestPlayerOftheMatch[player]) {
+                highestPlayerOftheMatch[player] = {}
             }
-            listOfHighestPlayerOfTheMatch[year] = maxPlayer;
-        }
+            highestPlayerOftheMatch[player] = val[0][0];
 
-        return listOfHighestPlayerOfTheMatch;
+            return highestPlayerOftheMatch;
+
+        }, {});
+
     } catch (error) {
         console.error("Error while calculating highestPlayerOftheMatchEachYear:", error)
     }
 }
+
+console.log(highestPlayerOftheMatchEachYear(matchesData));
 
 module.exports = highestPlayerOftheMatchEachYear;
