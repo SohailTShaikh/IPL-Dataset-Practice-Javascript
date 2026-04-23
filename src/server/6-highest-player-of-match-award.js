@@ -38,6 +38,5 @@ function highestPlayerOftheMatchEachYear(matchesData) {
     }
 }
 
-console.log(highestPlayerOftheMatchEachYear(matchesData));
 
 module.exports = highestPlayerOftheMatchEachYear;
