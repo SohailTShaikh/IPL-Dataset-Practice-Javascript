@@ -23,6 +23,5 @@ function extraRunsConceded(deliveriesData, matchesData) {
     }
 }
 
-console.log(extraRunsConceded(deliveriesData, matchesData))
 
 module.exports = extraRunsConceded;
