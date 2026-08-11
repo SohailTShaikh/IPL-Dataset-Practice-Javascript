@@ -23,9 +23,9 @@ function writeJSON(name, data) {
   );
 }
 
-// writeJSON("matchesPerYear.json", matchesPerYear(matches));
+ writeJSON("matchesPerYear.json", matchesPerYear(matches));
 // writeJSON("matchesWonPerTeam.json", matchesWon(matches));
-writeJSON("extraRunsConcededByTeams.json", extraRunsConcededByTeams(deliveries,matches));
+//writeJSON("extraRunsConcededByTeams.json", extraRunsConcededByTeams(deliveries,matches));
 //writeJSON("top10BowlersWithBestEconomy.json", top10BowlersWithBestEconomy(deliveries,matches));
 //writeJSON("listOfTeamWonTossAndMatch.json", listOfTeamWonTossAndMatch(matches));
 //writeJSON("highestPlayerOfTheMatch.json", highestPlayerOfTheMatch(matches));
